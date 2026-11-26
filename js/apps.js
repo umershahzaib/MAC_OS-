@@ -897,6 +897,48 @@
       let filter = "";
       let saveTimer = null;
 
+      function cloudSave(note) {
+        if (!window.API || !note) return;
+        API.notes.save(note).catch(() => {});
+      }
+
+      function cloudRemove(id) {
+        if (!window.API) return;
+        API.notes.remove(id).catch(() => {});
+      }
+
+      async function syncNotesFromCloud() {
+        if (!window.API) return;
+        try {
+          const remote = await API.notes.list();
+          if (!remote.length) {
+            // Seed an empty database with the notes that already exist locally.
+            notes.forEach((note) => cloudSave(note));
+            return;
+          }
+
+          const byId = new Map(notes.map((note) => [note.id, note]));
+          remote.forEach((row) => {
+            const existing = byId.get(row.id);
+            const candidate = {
+              id: row.id,
+              text: row.body || "",
+              updated: Number(row.updated) || 0
+            };
+            if (!existing || candidate.updated > (existing.updated || 0)) {
+              byId.set(row.id, candidate);
+            }
+          });
+
+          notes = Array.from(byId.values());
+          saveNotes(notes);
+          activeId = notes.length
+            ? notes.slice().sort((a, b) => b.updated - a.updated)[0].id
+            : null;
+          refresh();
+        } catch (err) { /* offline: keep the local notes */ }
+      }
+
       ctx.body.innerHTML =
         '<div class="notes-app">' +
           '<div class="notes-list">' +
@@ -994,6 +1036,7 @@
         notes.unshift(note);
         activeId = note.id;
         saveNotes(notes);
+        cloudSave(note);
         filter = "";
         search.value = "";
         refresh();
@@ -1012,6 +1055,7 @@
         if (!ok) return;
         notes = notes.filter((x) => x.id !== n.id);
         saveNotes(notes);
+        cloudRemove(n.id);
         activeId = notes.length ? notes[0].id : null;
         refresh();
         UI.toast("Notes", "Note deleted.");
@@ -1026,6 +1070,7 @@
         updatedEl.textContent = "Saving…";
         saveTimer = setTimeout(() => {
           saveNotes(notes);
+          cloudSave(n);
           renderList();
           updatedEl.textContent = "Edited " + dateOf(n);
         }, 450);
@@ -1041,6 +1086,7 @@
         activeId = null;
         refresh();
       }
+      syncNotesFromCloud();
     }
   };
 })();

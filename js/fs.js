@@ -33,7 +33,7 @@
       System: dirNode("System", {
         "About This Mac.txt": file(
           "About This Mac.txt",
-          `macOS Web\n=========\n\nVersion 1.0 (Web Build)\n\nThis desktop is a hand-built recreation of macOS that runs entirely in your browser using HTML, CSS and vanilla JavaScript.\n\n• Window manager with drag, resize, minimize and zoom\n• Dock with magnification and running-app indicators\n• Menu bar, Control Center, Spotlight and Notification Center\n• A small suite of working apps\n\nNo frameworks. No dependencies. Just the platform.`
+          `macOS Web\n=========\n\nVersion 1.1 (Web Build)\n\nThis desktop is a hand-built recreation of macOS that runs entirely in your browser using HTML, CSS and vanilla JavaScript.\n\n• Window manager with drag, resize, minimize and zoom\n• Dock with magnification and running-app indicators\n• Menu bar, Control Center, Spotlight and Notification Center\n• A small suite of working apps\n• A real web proxy for Safari (deployed as a serverless function)\n• Optional MySQL sync for bookmarks, history and notes\n\nNo frameworks. No build step. Just the platform.`
         )
       }),
       Users: dirNode("Users", {
@@ -45,7 +45,7 @@
             ),
             "Try This.txt": file(
               "Try This.txt",
-              `Quick tour\n----------\n\nSafari      Search the web (Wikipedia search works offline-ish: it needs a network).\nTerminal    Type "help" for the list of commands, then try "neofetch".\nNotes       Your notes are saved in localStorage, so they survive a refresh.\nCalendar    Click a day, then add an event on the right.\nPhotos      Click any photo for a full-screen preview.\nMusic       Press play. The ambient loop is generated in real time with the Web Audio API.`
+              `Quick tour\n----------\n\nSafari      Search the web or open any site. Pages load through the built-in proxy.\nTerminal    Type "help" for the list of commands, then try "neofetch".\nNotes       Notes save locally and sync to MySQL when the database is configured.\nCalendar    Click a day, then add an event on the right.\nPhotos      Click any photo for a full-screen preview.\nMusic       Press play. The ambient loop is generated in real time with the Web Audio API.`
             )
           }),
           Documents: dirNode("Documents", {
