@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>macOS Web</title>
+<meta name="theme-color" content="#0b0b10" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/apps.css" />
+</head>
+<body data-theme="dark" data-wallpaper="ventura">
+
+  <!-- Boot -->
+  <div id="boot" class="boot">
+    <div class="boot-apple">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+    </div>
+    <div class="boot-track"><div class="boot-fill"></div></div>
+  </div>
+
+  <!-- Lock screen -->
+  <div id="lock" class="lock" role="button" tabindex="0" aria-label="Unlock desktop">
+    <div class="lock-head">
+      <div class="lock-time" id="lockTime">00:00</div>
+      <div class="lock-date" id="lockDate">—</div>
+    </div>
+    <div class="lock-user">
+      <div class="lock-avatar">S</div>
+      <div class="lock-name">Student</div>
+      <div class="lock-hint">Click anywhere or press <kbd>Enter</kbd> to unlock</div>
+    </div>
+    <div class="lock-foot">macOS Web — an interactive desktop built with HTML, CSS &amp; JavaScript</div>
+  </div>
+
+  <!-- Shutdown -->
+  <div id="shutdown" class="shutdown" role="button" tabindex="0" aria-label="Power on">
+    <svg viewBox="0 0 24 24" class="power-icon" aria-hidden="true"><path d="M12 3v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="shutdown-hint">Click to power on</div>
+  </div>
+
+  <!-- Desktop -->
+  <div class="desktop" id="desktop">
+    <div class="desktop-icons" id="desktopIcons"></div>
+  </div>
+
+  <!-- Windows -->
+  <div class="windows-layer" id="windowsLayer"></div>
+
+  <!-- Menu bar -->
+  <header class="menubar" id="menubar">
+    <div class="mb-left">
+      <button class="mb-item mb-apple" id="appleBtn" aria-label="Apple menu" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+      </button>
+      <div class="mb-menus" id="appMenus"></div>
+    </div>
+    <div class="mb-right">
+      <button class="mb-item mb-status" id="batteryBtn" title="Battery" aria-label="Battery"><span class="battery"><span class="battery-fill"></span></span><span class="battery-pct">100%</span></button>
+      <button class="mb-item" id="wifiBtn" title="Wi-Fi" aria-label="Wi-Fi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 8.6a15 15 0 0 1 18.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5.6 12.2a10.5 10.5 0 0 1 12.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.6 15.6a6 6 0 0 1 6.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="18.8" r="1.3" fill="currentColor"/></svg>
+      </button>
+      <button class="mb-item" id="ccBtn" title="Control Center" aria-label="Control Center" aria-haspopup="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="6.4" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16.6" cy="7.7" r="1.9" fill="currentColor"/><rect x="3.5" y="13.1" width="17" height="6.4" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.4" cy="16.3" r="1.9" fill="currentColor"/></svg>
+      </button>
+      <button class="mb-item" id="spotBtn" title="Spotlight Search" aria-label="Spotlight Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="mb-item mb-clock" id="clockBtn" aria-haspopup="true"><span id="mbTime">--:--</span></button>
+    </div>
+  </header>
+
+  <div class="menu-layer" id="menuLayer"></div>
+  <div class="panel-layer" id="panelLayer"></div>
+
+  <!-- Dock -->
+  <div class="dock-wrap" id="dockWrap">
+    <div class="dock-tooltip" id="dockTooltip"></div>
+    <div class="dock" id="dock"></div>
+  </div>
+
+  <!-- Spotlight -->
+  <div class="spotlight" id="spotlight" aria-hidden="true">
+    <div class="spotlight-panel" role="dialog" aria-label="Spotlight Search">
+      <div class="spotlight-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="spotlightInput" placeholder="Spotlight Search" autocomplete="off" spellcheck="false" aria-label="Search apps, files and actions" />
+      </div>
+      <div class="spotlight-results" id="spotlightResults"></div>
+      <div class="spotlight-foot">
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="brightness" id="brightness"></div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/fs.js"></script>
+  <script src="js/window.js"></script>
+  <script src="js/apps.js"></script>
+  <script src="js/apps2.js"></script>
+  <script src="js/apps3.js"></script>
+  <script src="js/desktop.js"></script>
+  <script src="js/desktop2.js"></script>
+</body>
+</html>
